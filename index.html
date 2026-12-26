@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LOOPA — Try it first</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--card:#0b0b12;--c2:#15151f;--ink:#f4f4fb;--mute:#8e8ea0;--line:#1f1f2b;--cy:#22e0ff;--pu:#9a5bff;--hot:#ff4d8d;--grad:linear-gradient(135deg,#22e0ff,#9a5bff);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{color-scheme:dark;scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Sora,system-ui,sans-serif}
+.w{max-width:560px;margin:0 auto;padding:0 20px}
+.hero{text-align:center;padding:48px 0 28px;position:relative}
+.hero:before{content:"";position:absolute;left:50%;top:-20px;width:380px;height:380px;transform:translateX(-50%);background:radial-gradient(circle,rgba(154,91,255,.35),transparent 65%);z-index:-1}
+.orb{width:150px;height:150px;margin:0 auto 14px;position:relative;display:grid;place-items:center}
+.rg{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--cy),var(--pu),var(--cy));-webkit-mask:radial-gradient(circle,transparent 64%,#000 65%);mask:radial-gradient(circle,transparent 64%,#000 65%);animation:spin 4s linear infinite;filter:drop-shadow(0 0 10px rgba(154,91,255,.7))}
+@keyframes spin{to{transform:rotate(360deg)}}
+svg{width:88px;overflow:visible;filter:drop-shadow(0 0 10px rgba(34,224,255,.6))}
+svg path{fill:none;stroke:url(#g);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.6s .2s ease-out forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.logo{font-weight:800;font-size:48px;letter-spacing:.25em;padding-left:.25em;margin:0;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--mute);margin:8px 0 6px}
+.badge{display:inline-block;margin:10px 0 22px;padding:5px 14px;border-radius:99px;border:1px solid var(--pu);font-size:13px;color:var(--cy)}
+.btn{display:block;width:100%;text-align:center;background:var(--grad);color:#041022;font:inherit;font-weight:800;padding:15px 22px;border-radius:16px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 0 26px rgba(154,91,255,.5)}
+.btn.o{background:none;color:var(--ink);border:1px solid var(--line);box-shadow:none;margin-top:10px}
+.btn:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+h2{font-size:22px;margin:40px 0 12px;letter-spacing:-.01em}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:10px}
+.c b{display:block;margin-bottom:2px}.c span{color:var(--mute);font-size:14px}
+ol{padding:0;margin:0;list-style:none;counter-reset:s}
+ol li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+ol li:before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--grad);color:#041022;font-weight:800;display:grid;place-items:center}
+ol li span{color:var(--mute);font-size:14px;display:block}
+.chk li{list-style:none;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;display:flex;gap:10px}
+.chk{padding:0;margin:0}
+.q{border-left:3px solid var(--pu);padding:2px 0 2px 14px;margin:10px 0;color:var(--ink)}
+.soon{display:flex;flex-wrap:wrap;gap:8px}.soon span{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:14px;color:var(--mute)}
+footer{text-align:center;color:var(--mute);padding:44px 0 40px;font-size:13px}
+#msg{text-align:center;color:var(--cy);font-size:14px;min-height:22px;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.rg{animation:none}svg path{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<div class="w">
+ <header class="hero">
+  <div class="orb"><div class="rg"></div><svg viewBox="0 0 120 60" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22e0ff"/><stop offset="1" stop-color="#9a5bff"/></linearGradient></defs><path pathLength="1" d="M30 30 C30 10 55 10 60 30 C65 50 90 50 90 30 C90 10 65 10 60 30 C55 50 30 50 30 30Z"/></svg></div>
+  <h1 class="logo">LOOPA</h1>
+  <p class="tag">One app. Every side of your social life.</p>
+  <span class="badge">Early test · you’re one of the first</span>
+  <a class="btn" href="demo.html">Try the LOOPA demo</a>
+  <button class="btn o" id="share">Share with a friend</button>
+  <div id="msg" role="status"></div>
+ </header>
+
+ <h2>Try it in 2 minutes</h2>
+ <ol>
+  <li><div><b>Open the demo on your phone</b><span>Watch the opening, then follow a few Loopers.</span></div></li>
+  <li><div><b>Tap a glowing Glimpse ring</b><span>Stories last 24 hours. Tap the name to see a profile.</span></div></li>
+  <li><div><b>Open Chat and send a SoloPeek</b><span>Media that disappears after one view. Send a message to grow your Firelinks 🔥.</span></div></li>
+  <li><div><b>Tap + to post</b><span>Make a Loop, Glimpse, Thought, Spotlight or LoopLine.</span></div></li>
+ </ol>
+
+ <h2>What’s inside</h2>
+ <div class="c"><b>Loops &amp; Spotlight</b><span>Short videos and long videos.</span></div>
+ <div class="c"><b>Glimpses &amp; Everloops</b><span>24-hour stories and permanent collections.</span></div>
+ <div class="c"><b>Loop Chat</b><span>Private chat with SoloPeek, DuoPeek, TrioPeek and Firelinks.</span></div>
+ <div class="c"><b>Discover &amp; My Space</b><span>Search people and tags. Your profile, your Stash.</span></div>
+
+ <h2>Tell me what you think</h2>
+ <p style="color:var(--mute);margin-top:-4px">Send your answers to the friend who shared this with you. Short and honest is perfect.</p>
+ <div class="q">What did you like most?</div>
+ <div class="q">What was confusing or didn’t work?</div>
+ <div class="q">Would you use this with your friends? Why or why not?</div>
+ <div class="q">What one feature would you add?</div>
+
+ <h2>Please know</h2>
+ <ul class="chk">
+  <li><span>ℹ️</span><span>This is a demo. The people and posts are samples, and nothing you do is sent to real users.</span></li>
+  <li><span>🔒</span><span>Your actions stay in your own browser.</span></li>
+  <li><span>🚧</span><span>Calls, Hubs and some features are previews that don’t fully work yet.</span></li>
+ </ul>
+
+ <h2>Not working yet</h2>
+ <p style="color:var(--mute);margin-top:-4px">This is an early preview, so here is what to expect.</p>
+ <ul class="chk">
+  <li><span>🚪</span><span>No real accounts or login yet.</span></li>
+  <li><span>👥</span><span>Posts and chats aren’t shared between people. Everything you see is a sample.</span></li>
+  <li><span>📷</span><span>No real photo or video uploads yet.</span></li>
+  <li><span>🔔</span><span>No push notifications yet.</span></li>
+  <li><span>🛡️</span><span>The real report and block system is coming.</span></li>
+  <li><span>📞</span><span>Calls, Loop Hubs and LoopWatch are previews only.</span></li>
+ </ul>
+
+ <h2>Coming next</h2>
+ <div class="soon"><span>Real accounts</span><span>Photo &amp; video uploads</span><span>Push notifications</span><span>Telugu sticker packs</span><span>Android app</span></div>
+ <footer>LOOPA · Early test version</footer>
+</div>
+<script>
+(function(){
+ var url=location.href,msg=document.getElementById('msg');
+ document.getElementById('share').addEventListener('click',function(){
+  var text='Try LOOPA, a new social app we’re testing:';
+  if(navigator.share){navigator.share({title:'LOOPA',text:text,url:url}).catch(function(){})}
+  else if(navigator.clipboard){navigator.clipboard.writeText(text+' '+url).then(function(){msg.textContent='Link copied. Paste it to a friend.'},function(){msg.textContent='Copy the page address to share.'})}
+  else{msg.textContent='Copy the page address to share.'}
+ });
+})();
+</script>
+</body>
+</html>
